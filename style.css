@@ -1,0 +1,56 @@
+/* A hopscotch court painted on blue playground ground. Every game is a square. */
+@font-face { font-family: 'Darumadrop One'; src: url('fonts/darumadrop-one.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Gabarito'; src: url('fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+:root { --ground: #2b63b0; --paint: #f7f9f4; --yellow: #ffd43b; --line: 7px; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; padding: 1.6rem 1rem 1.4rem; color: var(--paint); font: 500 1.08rem/1.35 'Gabarito', system-ui, sans-serif;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.2 0 0 0 -1.95'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23s)' opacity='.2'/%3E%3C/svg%3E") var(--ground);
+}
+a { color: inherit; }
+h1, h2, b { font-family: 'Darumadrop One', 'Gabarito', sans-serif; font-weight: 400; }
+
+/* painted line, drawn behind the content so only the line looks worn */
+header, .court li { position: relative; }
+header::before, .court li::before { content: ''; position: absolute; inset: 0; border: var(--line) solid var(--paint); filter: url(#worn); pointer-events: none; }
+
+/* the round top of the court */
+header { width: min(100%, 52rem); height: 11.5rem; margin: 0 auto calc(var(--line) * -1); padding: 1.6rem 1rem 0; display: grid; place-content: center; text-align: center; }
+header::before { border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+h1 { font-size: clamp(2.5rem, 8vw, 4.3rem); line-height: 1; margin-bottom: .5rem; }
+
+/* one square, then two, then one. Counted from the bottom, like a real court. */
+.court { list-style: none; padding: 0; width: min(100%, 52rem); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; direction: rtl; }
+.court li { direction: ltr; margin-bottom: calc(var(--line) * -1); }
+.court li:nth-last-child(3n) { margin-left: calc(var(--line) * -1); }
+.court li:nth-last-child(3n + 1), .court li:first-child:nth-last-child(3n + 2) { grid-column: 1 / -1; width: calc(50% + var(--line) / 2); justify-self: center; }
+
+.court a { display: grid; grid-template-columns: 1fr auto; column-gap: .8rem; padding: calc(var(--line) + .7rem); height: 100%; align-content: start; text-decoration: none; }
+.court img { grid-column: 1 / -1; display: block; width: 100%; height: auto; margin-bottom: .6rem; }
+.court h2 { font-size: 1.65rem; line-height: 1.05; margin-bottom: .2rem; }
+.court b { grid-area: 2 / 2 / 4 / 3; align-self: center; font-size: 4.2rem; line-height: .9; color: var(--yellow); }
+.court a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+.court a:focus-visible { outline: 5px solid var(--yellow); outline-offset: -2px; }
+footer a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .court a:hover b { animation: hop .45s ease-out; }
+}
+@keyframes hop { 40% { transform: translateY(-1.1rem) rotate(-6deg); } 100% { transform: none; } }
+
+.next { display: grid; place-content: center; justify-items: center; gap: .5rem; padding: 1.4rem; min-height: 9rem; }
+.next::before { border-style: dashed !important; opacity: .65; }
+.court .next b { grid-area: auto; font-size: 6rem; }
+.court .next > * { opacity: .85; }
+
+footer { text-align: center; margin-top: 2.2rem; }
+
+@media (max-width: 640px) {
+  :root { --line: 6px; }
+  header { height: 10.4rem; padding-top: 3.2rem; }
+  h1 { font-size: clamp(1.6rem, 8.2vw, 3rem); margin-bottom: .35rem; }
+  header p { max-width: 13.5rem; margin: 0 auto; font-size: 1rem; line-height: 1.25; }
+  .court { display: block; }
+  .court li, .court li:nth-last-child(n) { width: 100%; margin-left: 0; }
+  .next { min-height: 0; grid-auto-flow: column; align-items: center; gap: .9rem; padding: .9rem; }
+  .court .next b { font-size: 2.6rem; }
+}

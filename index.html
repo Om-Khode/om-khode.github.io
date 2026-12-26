@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fun Playground</title>
+    <meta name="description" content="Free games to play in your browser. Nothing to install." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fun Playground" />
+    <meta property="og:description" content="Free games to play in your browser. Nothing to install." />
+    <meta property="og:url" content="https://om-khode.github.io/" />
+    <meta property="og:image" content="https://om-khode.github.io/pictures/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2b63b0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b63b0'/%3E%3Cpath d='M10 28V18H4V8h24v10h-6v10zM16 8v10M10 18h12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/darumadrop-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- makes painted lines look a little worn -->
+    <svg width="0" height="0" aria-hidden="true"><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" /></filter></svg>
+
+    <header>
+      <h1>Fun Playground</h1>
+      <p>Free games to play in your browser. Nothing to install.</p>
+    </header>
+
+    <main>
+      <!--
+        Newest game first. To add one:
+        1. put its picture in pictures/, 1120 by 630, with no words in it
+        2. copy one <li> with a link, place it under "next", change the link, picture, number and words
+        3. add one to the number in "next"
+        The squares arrange themselves.
+      -->
+      <ol class="court" reversed>
+        <li class="next"><b aria-hidden="true">3</b><p>Next game goes here</p></li>
+        <li>
+          <a href="/definitely-a-robot/">
+            <img src="pictures/definitely-a-robot.jpg" width="1120" height="630" alt="A person in a cardboard box, caught in a searchlight among office robots" />
+            <b aria-hidden="true">2</b>
+            <h2>Definitely a Robot</h2>
+            <p>Robots took every job in the office. Wear a box and blend in.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/monsoon/">
+            <img src="pictures/monsoon.jpg" width="1120" height="630" alt="A storm cloud raining on a small village in a dry valley" />
+            <b aria-hidden="true">1</b>
+            <h2>Monsoon</h2>
+            <p>You are this year’s rain. Save three villages without drowning them.</p>
+          </a>
+        </li>
+      </ol>
+    </main>
+
+    <footer><p>No ads, no accounts. The code is on <a href="https://github.com/Om-Khode/om-khode.github.io">GitHub</a>.</p></footer>
+  </body>
+</html>
