@@ -6,6 +6,7 @@ Free games to play in your browser. Nothing to install.
 
 | | Game | Code |
 | --- | --- | --- |
+| 3 | [The Table Remembers](https://om-khode.github.io/the-table-remembers/) | [the-table-remembers](https://github.com/Om-Khode/the-table-remembers) |
 | 2 | [Definitely a Robot](https://om-khode.github.io/definitely-a-robot/) | [definitely-a-robot](https://github.com/Om-Khode/definitely-a-robot) |
 | 1 | [Monsoon](https://om-khode.github.io/monsoon/) | [monsoon](https://github.com/Om-Khode/monsoon) |
 
